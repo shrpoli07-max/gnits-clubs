@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GNITS Clubs</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+p {
+  color: #94a3b8;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 150px;
+  margin-top: 10px;
+}
+
+.name {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+.fallback {
+  margin-top: 20px;
+  color: #f87171;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>GNITS Clubs</h1>
+<p>Scan the QR codes to explore each club</p>
+
+<div class="grid" id="grid"></div>
+
+<script>
+
+const clubs = [
+  { name: "ARTISTA 🎨", file: "artista_qr.png" },
+  { name: "Dhriti", file: "dhriti_qr.png" },
+  { name: "Literaria Clava 📚", file: "literaria_qr.png" },
+  { name: "Nrityastra 💃", file: "nrityastra_qr.png" },
+  { name: "Philanto 🤝", file: "philanto_qr.png" },
+  { name: "Samskruthi 🎭", file: "samskruthi_qr.png" },
+  { name: "Suswara 🎶", file: "suswara_qr.png" },
+  { name: "Talantia 🌟", file: "talantia_qr.png" }
+];
+
+const grid = document.getElementById("grid");
+
+clubs.forEach(club => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const name = document.createElement("div");
+  name.className = "name";
+  name.innerText = club.name;
+
+  const img = document.createElement("img");
+
+  // Try multiple paths
+  const paths = [
+    club.file,
+    "./" + club.file,
+    "images/" + club.file,
+    "qr/" + club.file
+  ];
+
+  let i = 0;
+  img.src = paths[i];
+
+  img.onerror = () => {
+    i++;
+    if (i < paths.length) {
+      img.src = paths[i];
+    } else {
+      img.remove();
+      const fallback = document.createElement("div");
+      fallback.className = "fallback";
+      fallback.innerText = "QR not found";
+      card.appendChild(fallback);
+    }
+  };
+
+  card.appendChild(name);
+  card.appendChild(img);
+  grid.appendChild(card);
+});
+
+</script>
+
+</body>
+</html>
